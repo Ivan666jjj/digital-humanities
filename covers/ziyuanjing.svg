@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#12151A"/>
+  <g stroke="#2D3440" stroke-width="1">
+    <circle cx="640" cy="280" r="180" fill="none"/>
+    <circle cx="640" cy="280" r="120" fill="none"/>
+    <circle cx="640" cy="280" r="60" fill="none"/>
+    <path d="M0 280H900M640 0V560"/>
+  </g>
+  <text x="70" y="105" font-family="Helvetica, Arial, sans-serif" font-size="14" letter-spacing="6" fill="#8E9AA8">ZI YUAN JING · GLYPH TRACE</text>
+  <text x="64" y="430" font-family="Songti SC, STSong, serif" font-size="320" fill="#F1EBDD">源</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#C9BFAE" letter-spacing="2">
+    <text x="640" y="86">甲骨</text><text x="780" y="150">金文</text><text x="810" y="285">简帛</text>
+    <text x="790" y="420">小篆</text><text x="640" y="490">楷书</text>
+  </g>
+  <g fill="#A8322A">
+    <circle cx="640" cy="80" r="4"/><circle cx="780" cy="146" r="4"/><circle cx="812" cy="280" r="4"/>
+    <circle cx="790" cy="416" r="4"/><circle cx="640" cy="486" r="4"/>
+  </g>
+  <text x="70" y="510" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#8E9AA8">输入一字，沿时间轴看它的历代字形</text>
+</svg>

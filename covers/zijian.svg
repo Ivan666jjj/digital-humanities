@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#F3EFE5"/>
+  <g stroke="#D9D0BF" stroke-width="1">
+    <path d="M0 140H900M0 280H900M0 420H900"/>
+    <path d="M180 0V560M360 0V560M540 0V560M720 0V560"/>
+  </g>
+  <text x="72" y="110" font-family="Helvetica, Arial, sans-serif" font-size="14" letter-spacing="6" fill="#8A7A62">ZI JIAN · 2026</text>
+  <text x="66" y="425" font-family="Songti SC, STSong, serif" font-size="330" fill="#1B1813">鉴</text>
+  <g font-family="Songti SC, STSong, serif" font-size="30" fill="#6B5F4C">
+    <text x="470" y="205">甲骨</text><text x="640" y="205">金文</text>
+    <text x="470" y="275">简帛</text><text x="640" y="275">小篆</text>
+    <text x="470" y="345">隶书</text><text x="640" y="345">楷书</text>
+  </g>
+  <g stroke="#A8322A" stroke-width="1.2">
+    <path d="M470 220H730M470 290H730M470 360H730"/>
+  </g>
+  <rect x="742" y="72" width="86" height="86" fill="none" stroke="#A8322A" stroke-width="1.6"/>
+  <text x="763" y="128" font-family="Songti SC, STSong, serif" font-size="34" fill="#A8322A">字鉴</text>
+  <text x="72" y="510" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="3" fill="#8A7A62">ORACLE · BRONZE · SILK · SEAL · CLERICAL · REGULAR</text>
+</svg>
