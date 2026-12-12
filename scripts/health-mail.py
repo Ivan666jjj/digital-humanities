@@ -190,27 +190,40 @@ def gh(path, token):
 
 
 def broken_pipelines(repos, token):
-    """近 7 天有失败运行的仓库。"""
-    hits = []
+    """近 7 天的失败运行，分成两类：
+
+    - failure / timed_out：真的跑了但失败了，要修
+    - startup_failure：工作流根本没启动起来，通常是一处配置问题，与站点无关
+    """
+    hits, startups = [], []
     cutoff = datetime.now(timezone.utc) - timedelta(days=FAILED_RUN_DAYS)
     for repo in repos:
         try:
-            runs = gh(f"/repos/{OWNER}/{repo}/actions/runs?per_page=10", token).get("workflow_runs", [])
+            runs = gh(f"/repos/{OWNER}/{repo}/actions/runs?per_page=30", token).get("workflow_runs", [])
         except Exception:
             continue
-        bad = []
+        bad, cold = [], []
         for r in runs:
-            if r.get("conclusion") != "failure":
+            conc = r.get("conclusion")
+            if conc not in ("failure", "timed_out", "startup_failure"):
                 continue
             try:
                 created = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
             except Exception:
                 continue
-            if created >= cutoff:
-                bad.append(r)
+            if created < cutoff:
+                continue
+            (cold if conc == "startup_failure" else bad).append(r)
         if bad:
             hits.append({"repo": repo, "count": len(bad), "latest": bad[0]})
-    return hits
+        if cold:
+            names = {}
+            for r in cold:
+                n = r.get("name") or "?"
+                names[n] = names.get(n, 0) + 1
+            startups.append({"repo": repo, "count": len(cold), "names": names,
+                             "latest": cold[0]})
+    return hits, startups
 
 
 # ---------- 渲染 ----------
@@ -229,7 +242,7 @@ def human(n):
     return f"{n} B"
 
 
-def render(results, pipelines, now, source, repo_url):
+def render(results, pipelines, startups, now, source, repo_url):
     total = len(results)
     bad = [r for r in results if r["problem"]]
     ok = total - len(bad)
@@ -263,6 +276,17 @@ def render(results, pipelines, now, source, repo_url):
         pipe_block = f"""
   <h2 style="font-size:15px;color:#b3261e;margin:26px 0 8px;">近 {FAILED_RUN_DAYS} 天有失败的流水线</h2>
   <ul style="margin:0;padding-left:18px;">{items}</ul>"""
+
+    startup_block = ""
+    if startups:
+        items = " · ".join(
+            f'{esc(s["repo"])}：' + "、".join(f"{esc(n)}×{c}" for n, c in s["names"].items())
+            for s in startups
+        )
+        startup_block = f"""
+  <div style="margin-top:18px;font-size:12px;color:#9aa0a6;line-height:1.7;">
+    另有 {sum(s["count"] for s in startups)} 次 startup_failure（工作流没能启动，属配置问题，与站点无关）：{items}
+  </div>"""
 
     rows = ""
     for r in sorted(results, key=lambda x: (x["problem"] == "", -(x["elapsed"] or 0))):
@@ -300,7 +324,7 @@ def render(results, pipelines, now, source, repo_url):
     <div style="font-size:30px;color:{accent};font-weight:600;line-height:1.25;">{head}<span style="font-size:16px;color:#80868b;font-weight:400;"> 个站</span></div>
     <div style="font-size:13px;color:#5f6368;margin-top:6px;">{'全部可访问' if not bad else '有待处理的异常'}</div>
   </div>
-{bad_block}{pipe_block}
+{bad_block}{pipe_block}{startup_block}
   <h2 style="font-size:15px;color:#3c4043;margin:26px 0 10px;">逐个状态</h2>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
     <tr>
@@ -395,9 +419,9 @@ def main():
         results = list(ex.map(lambda u: check_site(u, timeout), pages))
 
     token = os.environ.get("GITHUB_TOKEN", "")
-    pipelines = broken_pipelines(repos, token) if token else []
+    pipelines, startups = broken_pipelines(repos, token) if token else ([], [])
 
-    html = render(results, pipelines, now, source, repo_url)
+    html = render(results, pipelines, startups, now, source, repo_url)
     total = len(results)
     bad = sum(1 for r in results if r["problem"])
     subject = (f"[数字人文] {now:%m-%d} 体检｜{total - bad}/{total} 正常"
@@ -410,6 +434,7 @@ def main():
         for r in results:
             print(f'  {r["slug"]:30} {r["status"]} {r["elapsed"]}s {r["size"]} {r["problem"]}')
         print("pipelines:", [(p["repo"], p["count"]) for p in pipelines])
+        print("startup_failure:", [(p["repo"], p["names"]) for p in startups])
         return
     print("sent to", send(subject, html))
 
