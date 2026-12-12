@@ -1,0 +1,41 @@
+name: Health mail
+
+# 每天北京时间 10:05 体检 10 个子站并汇报。
+# GitHub 的 cron 用 UTC，中国全年 UTC+8，所以 02:05 UTC = 10:05 北京时间。
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5 2 * * *'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: health-mail
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Check sites and send mail
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 scripts/health-mail.py
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          python3 scripts/health-mail.py --fail "体检脚本没跑完，看 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
