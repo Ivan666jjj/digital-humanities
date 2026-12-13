@@ -189,6 +189,43 @@ def gh(path, token):
         return json.loads(r.read().decode("utf-8"))
 
 
+def gh_write(path, token, payload):
+    req = urllib.request.Request(
+        f"{API}{path}", data=json.dumps(payload).encode("utf-8"), method="PATCH",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": UA,
+            "Content-Type": "application/json",
+        })
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def state_done(repo, token, issue_no):
+    """今天是否已经成功发送过。读不出来就当没发，宁可重发也不漏。"""
+    if not issue_no or not token:
+        return False
+    try:
+        j = gh(f"/repos/{repo}/issues/{issue_no}", token)
+        first = ((j.get("body") or "").strip().split("\n") or [""])[0].strip()
+        return first == datetime.now(CST).strftime("%Y-%m-%d")
+    except Exception as exc:
+        print(f"warn: state read failed: {exc}", file=sys.stderr)
+        return False
+
+
+def state_mark(repo, token, issue_no, now):
+    if not issue_no or not token:
+        return
+    try:
+        gh_write(f"/repos/{repo}/issues/{issue_no}", token,
+                 {"body": f"{now:%Y-%m-%d}\n\n最后发送：{now:%Y-%m-%d %H:%M} 北京时间"})
+    except Exception as exc:
+        print(f"warn: state write failed: {exc}", file=sys.stderr)
+
+
 def broken_pipelines(repos, token):
     """近 7 天的失败运行，分成两类：
 
@@ -400,6 +437,12 @@ def main():
         print("sent to", send(subject, html))
         return
 
+    token = os.environ.get("GITHUB_TOKEN", "")
+    state_issue = int(os.environ.get("STATE_ISSUE", "0") or 0)
+    if not dry and state_done(repo, token, state_issue):
+        print(f"already sent today, skip (issue #{state_issue})")
+        return
+
     pages, repos, source = discover(timeout)
     if not pages:
         msg = f"总站首页取不到，站点清单为空（{source}）"
@@ -418,7 +461,6 @@ def main():
     with futures.ThreadPoolExecutor(4) as ex:
         results = list(ex.map(lambda u: check_site(u, timeout), pages))
 
-    token = os.environ.get("GITHUB_TOKEN", "")
     pipelines, startups = broken_pipelines(repos, token) if token else ([], [])
 
     html = render(results, pipelines, startups, now, source, repo_url)
@@ -437,6 +479,7 @@ def main():
         print("startup_failure:", [(p["repo"], p["names"]) for p in startups])
         return
     print("sent to", send(subject, html))
+    state_mark(repo, token, state_issue, now)
 
 
 if __name__ == "__main__":
