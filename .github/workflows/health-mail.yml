@@ -1,16 +1,20 @@
 name: Health mail
 
-# 每天北京时间 10:05 体检 10 个子站并汇报。
+# 每天北京时间 10:05 起体检 10 个子站并汇报。
 # GitHub 的 cron 用 UTC，中国全年 UTC+8，所以 02:05 UTC = 10:05 北京时间。
+# GitHub 的定时调度不保证准点，会延迟几分钟到半小时，所以这里一早上试四次
+# （10:05 / 10:20 / 10:35 / 10:50）。脚本开头会读 issue 里的发送日期，
+# 当天已发过就直接退出，不会重复发信。
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5 2 * * *'
+    - cron: '5,20,35,50 2 * * *'
 
 permissions:
   contents: read
   actions: read
+  issues: write
 
 concurrency:
   group: health-mail
@@ -29,6 +33,7 @@ jobs:
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          STATE_ISSUE: '1'
         run: python3 scripts/health-mail.py
 
       - name: Alert on failure
