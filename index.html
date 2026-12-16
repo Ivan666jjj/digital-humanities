@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F6F2E9">
 <title>汉字 · 数字人文｜严毓焕</title>
-<meta name="description" content="汉字与数字人文入口：简牍字形、字源演变、篆书创作、古音、文献可视化与数字复原。">
+<meta name="description" content="汉字与数字人文项目：简牍字形、字源演变、篆书创作、古音、文献可视化与数字复原。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:title" content="汉字 · 数字人文｜严毓焕">
-<meta property="og:description" content="12 个汉字数字人文入口：简牍字形、字源演变、篆书创作、古音、文献可视化、数字复原与开放影像。">
+<meta property="og:description" content="12 个汉字数字人文项目：简牍字形、字源演变、篆书创作、古音、文献可视化、数字复原与开放影像。">
 <meta property="og:url" content="https://ivan666jjj.github.io/digital-humanities/">
 <meta property="og:image" content="https://ivan666jjj.github.io/digital-humanities/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ivan666jjj.github.io/digital-humanities/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="portal.css">
+<script src="theme-init.js"></script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -28,6 +29,7 @@
     <a href="#projects">项目</a>
     <a href="#about">关于</a>
     <a href="https://github.com/Ivan666jjj" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <button type="button" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色" aria-pressed="false"><span class="tt-moon" aria-hidden="true">☾</span><span class="tt-sun" aria-hidden="true">☀</span></button>
   </nav>
 </header>
 
@@ -37,15 +39,15 @@
     <div class="hero-ghost" aria-hidden="true">文</div>
     <p class="eyebrow" data-reveal>DIGITAL HUMANITIES · SELECTED WORKS</p>
     <h1 data-reveal>汉字，<br><span class="line2">在数字里<span class="keep">重新长出来。</span></span></h1>
-    <p class="lede" data-reveal>把散落在简牍、字书、声音与地图里的材料，做成可查询、可观看、也可继续生长的入口。</p>
+    <p class="lede" data-reveal>把散落在简牍、字书、声音与地图里的材料，做成可查询、可观看、也可继续生长的项目。</p>
     <div class="hero-actions" data-reveal>
-      <a class="pill primary" href="https://ivan666jjj.github.io/jiandu-han/" target="_blank" rel="noopener noreferrer">进入汉简卷 <i>↗</i></a>
-      <a class="pill" href="#projects">浏览全部项目</a>
+      <a class="pill primary" href="#projects">浏览全部项目</a>
+      <a class="pill" href="https://ivan666jjj.github.io/jiandu-han/" target="_blank" rel="noopener noreferrer">进入汉简卷 <i>↗</i></a>
     </div>
     <div class="hero-meta" data-reveal>
-      <span><b>12</b> 个站点</span>
-      <span><b>04</b> 个方向</span>
-      <span><b>01</b> 作者</span>
+      <span><b data-stat="projects">12</b> 个项目</span>
+      <span><b data-stat="directions">04</b> 个方向</span>
+      <span>更新于 <b data-stat="updated">2026-12</b></span>
     </div>
   </section>
 
@@ -67,9 +69,9 @@
 
   <section class="index" id="projects">
     <header class="section-head" data-reveal>
-      <p class="label">INDEX / 12 ENTRIES</p>
+      <p class="label">INDEX / <span data-stat="entries">12</span> ENTRIES</p>
       <h2>一张汉字的知识地图。</h2>
-      <p>从字形到声音，从文献到园林。每个入口都是独立站点，从这个门进去，再各自深入。</p>
+      <p>从字形到声音，从文献到园林。每个项目都是独立站点，从这里进去，再各自深入。</p>
     </header>
 
     <section class="group" aria-labelledby="g1">
@@ -178,7 +180,7 @@
 
 <footer class="foot">
   <span>汉字 · 数字人文 / 严毓焕</span>
-  <span>SELECTED WORKS · 12 个站点</span>
+  <span>SELECTED WORKS · <span data-stat="projects">12</span> 个项目</span>
 </footer>
 
 <script src="portal.js"></script>
