@@ -87,6 +87,7 @@ h1 span{
 .lede{
   position:relative;margin:28px auto 0;max-width:720px;
   color:var(--mut);font-size:clamp(14px,1.4vw,17px);line-height:1.95;
+  text-wrap:balance;
 }
 .hero-actions{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
 .pill{
