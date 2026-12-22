@@ -15,7 +15,7 @@
 
 | 项目 | 内容 | 规模 / 状态 |
 |---|---|---|
-| [一个字的一生](https://ivan666jjj.github.io/yigezi/) | 汉字的形 · 音 · 义 · 族四维对照 | 10,249 小篆 · 1,425 甲骨文 · 9,815 条《说文》 · 740 组谐声；153★ / 29 fork |
+| [一个字的一生](https://han-dh.github.io/yigezi/) | 汉字的形 · 音 · 义 · 族四维对照 | 10,249 小篆 · 1,425 甲骨文 · 9,815 条《说文》 · 740 组谐声；153★ / 29 fork |
 | [圆明园数字复原计划](https://ivan666jjj.github.io/yuanmingyuan-restoration/) | AI 考据复原 + 公有领域图像 + 3D | 116 景开放（107 已复原 / 9 待修复；107 带 3D）；146★ / 8 fork |
 | [字形表义性 Benchmark](https://github.com/Ivan666jjj/shuowen-glyph-benchmark) | 造字 / 释字 / 可学性 / 结构四任务 | 5 seeds 0.575±0.053；跨模型 0.500–0.635；释字关键词命中 0.970 |
 | [面向简牍残字的候选检索](https://github.com/Ivan666jjj/jiandu-glyph-retrieval) | 按简切分 / 排除同简 / 超参冻结 | DeepJiandu 7,416 图 / 99,852 标注；RTX 4090 全表复现 |
