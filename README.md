@@ -2,13 +2,15 @@
 
 > **古文字数据工程与评测** —— 把甲骨文、金文、简牍、小篆的字形，连同释文、音韵、训诂，做成可训练、可评测、可交付的语料与评测集。
 
-[GitHub](https://github.com/Ivan666jjj) ｜ [一个字的一生](https://ivan666jjj.github.io/yigezi/) ｜ [圆明园数字复原](https://ivan666jjj.github.io/yuanmingyuan-restoration/) ｜ [一页纸作品集 PDF](profile.pdf) ｜ [个人简介](profile.md)
+[GitHub](https://github.com/Ivan666jjj) ｜ [一个字的一生](https://han-dh.github.io/yigezi/) ｜ [圆明园数字复原](https://ivan666jjj.github.io/yuanmingyuan-restoration/) ｜ [一页纸作品集 PDF](profile.pdf) ｜ [个人简介](profile.md)
 
 ## 三项证据
 
 - **语料与评测**：10,249 小篆 · 1,425 甲骨文 · 9,815 条《说文》 · 93,644 汉简字形；《说文》字形表义性 Benchmark 四任务（MIT + CC BY 4.0）
 - **旗舰应用**：一个字的一生（153★ / 29 fork）；圆明园数字复原 116 景开放（107 已复原 / 9 待修复，146★ / 8 fork）
 - **论文级方法**：面向简牍残字的候选检索（按简切分 / 排除同简 / 超参冻结）；DH2027 投稿短论文 1 篇 + 海报 3 张
+
+> 组织说明：`yigezi`、`jiandu-han`、`shijing-guyin`、`mingqing-women-authors` 已迁至 [han-dh](https://github.com/han-dh) 组织，站点由 `han-dh.github.io` 提供；本站保留为个人作品集门户。
 
 ## 按读者进入
 
@@ -20,8 +22,8 @@
 
 | 项目 | 说明 | 数据规模 |
 |---|---|---|
-| [一个字的一生](https://ivan666jjj.github.io/yigezi/) | 甲骨文 / 小篆 / 繁体 / 简体 + 形音义族 | 10,249 小篆 / 1,425 甲骨 / 9,815 说文 |
-| [秦汉简牍字形检索 · 汉简卷](https://ivan666jjj.github.io/jiandu-han/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
+| [一个字的一生](https://han-dh.github.io/yigezi/) | 甲骨文 / 小篆 / 繁体 / 简体 + 形音义族 | 10,249 小篆 / 1,425 甲骨 / 9,815 说文 |
+| [秦汉简牍字形检索 · 汉简卷](https://han-dh.github.io/jiandu-han/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
 | [字形表义性 Benchmark](https://github.com/han-dh/shuowen-glyph-benchmark) | 造字 / 释字 / 可学性 / 结构四任务 | 104 概念 / 468 部首 / 100 释字 |
 | [面向简牍残字的候选检索](https://github.com/han-dh/jiandu-glyph-retrieval) | 残字候选初筛 + 三条评估协议 | 汉简 7,416 图 / 99,852 标注 |
 
@@ -29,10 +31,10 @@
 
 | 项目 | 说明 | 状态 |
 |---|---|---|
-| [一个字的一生](https://ivan666jjj.github.io/yigezi/) | 汉字的形 · 音 · 义 · 族 | 153★ / 29 fork |
+| [一个字的一生](https://han-dh.github.io/yigezi/) | 汉字的形 · 音 · 义 · 族 | 153★ / 29 fork |
 | [圆明园数字复原计划](https://ivan666jjj.github.io/yuanmingyuan-restoration/) | AI 考据复原 + 公有领域图像 + 3D | 116 景开放 / 107 已复原；146★ / 8 fork |
-| [诗经古音](https://ivan666jjj.github.io/shijing-guyin/) | 《广韵》音系、拟音与朗读 | 322 篇 + 唐宋诗 |
-| [明清女性著作数据库](https://ivan666jjj.github.io/mingqing-women-authors/) | 作者—家族—地理可视化 | 4,663 作者 / 4,271 部著作 |
+| [诗经古音](https://han-dh.github.io/shijing-guyin/) | 《广韵》音系、拟音与朗读 | 322 篇 + 唐宋诗 |
+| [明清女性著作数据库](https://han-dh.github.io/mingqing-women-authors/) | 作者—家族—地理可视化 | 4,663 作者 / 4,271 部著作 |
 
 <details>
 <summary><strong>工具箱与实验（展开）</strong></summary>
