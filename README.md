@@ -13,7 +13,7 @@
 ## 按读者进入
 
 - **For AI / 模型团队** → [语料与评测](#语料与评测)：字形四维对齐数据、Benchmark、leaderboard
-- **For 研究者** → [面向简牍残字的候选检索](https://github.com/Ivan666jjj/jiandu-glyph-retrieval)：评估协议、论文与复现
+- **For 研究者** → [面向简牍残字的候选检索](https://github.com/han-dh/jiandu-glyph-retrieval)：评估协议、论文与复现
 - **For 合作 / 媒体** → [profile.md](profile.md) 与 [一页纸作品集 PDF](profile.pdf)：个人简介、技术栈、可合作事项
 
 ## 语料与评测
@@ -22,8 +22,8 @@
 |---|---|---|
 | [一个字的一生](https://ivan666jjj.github.io/yigezi/) | 甲骨文 / 小篆 / 繁体 / 简体 + 形音义族 | 10,249 小篆 / 1,425 甲骨 / 9,815 说文 |
 | [秦汉简牍字形检索 · 汉简卷](https://ivan666jjj.github.io/jiandu-han/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
-| [字形表义性 Benchmark](https://github.com/Ivan666jjj/shuowen-glyph-benchmark) | 造字 / 释字 / 可学性 / 结构四任务 | 104 概念 / 468 部首 / 100 释字 |
-| [面向简牍残字的候选检索](https://github.com/Ivan666jjj/jiandu-glyph-retrieval) | 残字候选初筛 + 三条评估协议 | 汉简 7,416 图 / 99,852 标注 |
+| [字形表义性 Benchmark](https://github.com/han-dh/shuowen-glyph-benchmark) | 造字 / 释字 / 可学性 / 结构四任务 | 104 概念 / 468 部首 / 100 释字 |
+| [面向简牍残字的候选检索](https://github.com/han-dh/jiandu-glyph-retrieval) | 残字候选初筛 + 三条评估协议 | 汉简 7,416 图 / 99,852 标注 |
 
 ## 旗舰应用
 
@@ -37,7 +37,7 @@
 <details>
 <summary><strong>工具箱与实验（展开）</strong></summary>
 
-- [古籍 OCR 工具集](https://github.com/Ivan666jjj/guji-tools) · [古典中文 AI Skills](https://github.com/Ivan666jjj/classical-chinese-skills)
+- [古籍 OCR 工具集](https://github.com/Ivan666jjj/guji-tools) · [古典中文 AI Skills](https://github.com/han-dh/classical-chinese-skills)
 - [字鉴](https://github.com/Ivan666jjj/zijian) · [小篆输入法](https://github.com/Ivan666jjj/xiaozhuan-ime) · [字源镜](https://github.com/Ivan666jjj/ziyuanjing)
 - [篆书 / 甲骨文创作玩具](https://ivan666jjj.github.io/zhuanshu-tools/) · [古文字表情包](https://ivan666jjj.github.io/zhuanshu-tools/%E5%8F%A4%E6%96%87%E5%AD%97%E8%A1%A8%E6%83%85%E5%8C%85.html)
 - [小焕的创意游乐场](https://ivan666jjj.github.io/xiaohuan-playground/) · [开放 AI 电影计划](https://ivan666jjj.github.io/open-ai-film/)
