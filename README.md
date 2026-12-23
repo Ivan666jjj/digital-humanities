@@ -7,7 +7,7 @@
 ## 三项证据
 
 - **语料与评测**：10,249 小篆 · 1,425 甲骨文 · 9,815 条《说文》 · 93,644 汉简字形；《说文》字形表义性 Benchmark 四任务（MIT + CC BY 4.0）
-- **旗舰应用**：一个字的一生（153★ / 29 fork）；圆明园数字复原 116 景开放（107 已复原 / 9 待修复，146★ / 8 fork）
+- **旗舰应用**：一个字的一生（152★ / 29 fork）；圆明园数字复原 108 景体系 99/108（含 8 处补充景共 107 景，余 9 景待修复，146★ / 8 fork）
 - **论文级方法**：面向简牍残字的候选检索（按简切分 / 排除同简 / 超参冻结）；DH2027 投稿短论文 1 篇 + 海报 3 张
 
 > 组织说明：`yigezi`、`jiandu-han`、`shijing-guyin`、`mingqing-women-authors` 已迁至 [han-dh](https://github.com/han-dh) 组织，站点由 `han-dh.github.io` 提供；本站保留为个人作品集门户。
@@ -31,8 +31,8 @@
 
 | 项目 | 说明 | 状态 |
 |---|---|---|
-| [一个字的一生](https://han-dh.github.io/yigezi/) | 汉字的形 · 音 · 义 · 族 | 153★ / 29 fork |
-| [圆明园数字复原计划](https://ivan666jjj.github.io/yuanmingyuan-restoration/) | AI 考据复原 + 公有领域图像 + 3D | 116 景开放 / 107 已复原；146★ / 8 fork |
+| [一个字的一生](https://han-dh.github.io/yigezi/) | 汉字的形 · 音 · 义 · 族 | 152★ / 29 fork |
+| [圆明园数字复原计划](https://ivan666jjj.github.io/yuanmingyuan-restoration/) | AI 考据复原 + 公有领域图像 + 3D | 108 景 99/108（合计 107/116 已复原）；146★ / 8 fork |
 | [诗经古音](https://han-dh.github.io/shijing-guyin/) | 《广韵》音系、拟音与朗读 | 322 篇 + 唐宋诗 |
 | [明清女性著作数据库](https://han-dh.github.io/mingqing-women-authors/) | 作者—家族—地理可视化 | 4,663 作者 / 4,271 部著作 |
 
