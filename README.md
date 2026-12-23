@@ -2,7 +2,7 @@
 
 > **古文字数据工程与评测** —— 把甲骨文、金文、简牍、小篆的字形，连同释文、音韵、训诂，做成可训练、可评测、可交付的语料与评测集。
 
-[GitHub](https://github.com/Ivan666jjj) ｜ [一个字的一生](https://han-dh.github.io/yigezi/) ｜ [圆明园数字复原](https://ivan666jjj.github.io/yuanmingyuan-restoration/) ｜ [一页纸作品集 PDF](profile.pdf) ｜ [个人简介](profile.md)
+[GitHub](https://github.com/Ivan666jjj) ｜ [一个字的一生](https://yigezi-life.pages.dev/) ｜ [圆明园数字复原](https://ymy-restoration.pages.dev/) ｜ [一页纸作品集 PDF](profile.pdf) ｜ [个人简介](profile.md)
 
 ## 三项证据
 
@@ -22,7 +22,7 @@
 
 | 项目 | 说明 | 数据规模 |
 |---|---|---|
-| [一个字的一生](https://han-dh.github.io/yigezi/) | 甲骨文 / 小篆 / 繁体 / 简体 + 形音义族 | 10,249 小篆 / 1,425 甲骨 / 9,815 说文 |
+| [一个字的一生](https://yigezi-life.pages.dev/) | 甲骨文 / 小篆 / 繁体 / 简体 + 形音义族 | 10,249 小篆 / 1,425 甲骨 / 9,815 说文 |
 | [秦汉简牍字形检索 · 汉简卷](https://han-dh.github.io/jiandu-han/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
 | [字形表义性 Benchmark](https://github.com/han-dh/shuowen-glyph-benchmark) | 造字 / 释字 / 可学性 / 结构四任务 | 104 概念 / 468 部首 / 100 释字 |
 | [面向简牍残字的候选检索](https://github.com/han-dh/jiandu-glyph-retrieval) | 残字候选初筛 + 三条评估协议 | 汉简 7,416 图 / 99,852 标注 |
@@ -31,18 +31,18 @@
 
 | 项目 | 说明 | 状态 |
 |---|---|---|
-| [一个字的一生](https://han-dh.github.io/yigezi/) | 汉字的形 · 音 · 义 · 族 | 152★ / 29 fork |
-| [圆明园数字复原计划](https://ivan666jjj.github.io/yuanmingyuan-restoration/) | AI 考据复原 + 公有领域图像 + 3D | 108 景 99/108（合计 107/116 已复原）；146★ / 8 fork |
-| [诗经古音](https://han-dh.github.io/shijing-guyin/) | 《广韵》音系、拟音与朗读 | 322 篇 + 唐宋诗 |
-| [明清女性著作数据库](https://han-dh.github.io/mingqing-women-authors/) | 作者—家族—地理可视化 | 4,663 作者 / 4,271 部著作 |
+| [一个字的一生](https://yigezi-life.pages.dev/) | 汉字的形 · 音 · 义 · 族 | 152★ / 29 fork |
+| [圆明园数字复原计划](https://ymy-restoration.pages.dev/) | AI 考据复原 + 公有领域图像 + 3D | 108 景 99/108（合计 107/116 已复原）；146★ / 8 fork |
+| [诗经古音](https://shijing-guyin.pages.dev/) | 《广韵》音系、拟音与朗读 | 322 篇 + 唐宋诗 |
+| [明清女性著作数据库](https://mingqing-women-authors.pages.dev/) | 作者—家族—地理可视化 | 4,663 作者 / 4,271 部著作 |
 
 <details>
 <summary><strong>工具箱与实验（展开）</strong></summary>
 
 - [古籍 OCR 工具集](https://github.com/Ivan666jjj/guji-tools) · [古典中文 AI Skills](https://github.com/han-dh/classical-chinese-skills)
 - [字鉴](https://github.com/Ivan666jjj/zijian) · [小篆输入法](https://github.com/Ivan666jjj/xiaozhuan-ime) · [字源镜](https://github.com/Ivan666jjj/ziyuanjing)
-- [篆书 / 甲骨文创作玩具](https://ivan666jjj.github.io/zhuanshu-tools/) · [古文字表情包](https://ivan666jjj.github.io/zhuanshu-tools/%E5%8F%A4%E6%96%87%E5%AD%97%E8%A1%A8%E6%83%85%E5%8C%85.html)
-- [小焕的创意游乐场](https://ivan666jjj.github.io/xiaohuan-playground/) · [开放 AI 电影计划](https://ivan666jjj.github.io/open-ai-film/)
+- [篆书 / 甲骨文创作玩具](https://zhuanshu-tools.pages.dev/) · [古文字表情包](https://zhuanshu-tools.pages.dev/%E5%8F%A4%E6%96%87%E5%AD%97%E8%A1%A8%E6%83%85%E5%8C%85.html)
+- [小焕的创意游乐场](https://xiaohuan-playground.pages.dev/) · [开放 AI 电影计划](https://open-ai-film.pages.dev/)
 
 </details>
 

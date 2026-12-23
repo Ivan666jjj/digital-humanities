@@ -1,0 +1,18 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/shots/*
+  Cache-Control: public, max-age=604800
+
+/covers/*
+  Cache-Control: public, max-age=604800
+
+/og.jpg
+  Cache-Control: public, max-age=604800
+
+/portal.css
+  Cache-Control: public, max-age=3600
+
+/portal.js
+  Cache-Control: public, max-age=3600
