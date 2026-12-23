@@ -35,7 +35,7 @@ from email.utils import formataddr, formatdate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PORTAL = "https://ivan666jjj.github.io/digital-humanities/"
+PORTAL = "https://digital-humanities-5mp.pages.dev/"
 HOST = "ivan666jjj.github.io"
 OWNER = "Ivan666jjj"
 CST = timezone(timedelta(hours=8))
