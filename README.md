@@ -23,7 +23,7 @@
 | 项目 | 说明 | 数据规模 |
 |---|---|---|
 | [一个字的一生](https://yigezi-life.pages.dev/) | 甲骨文 / 小篆 / 繁体 / 简体 + 形音义族 | 10,249 小篆 / 1,425 甲骨 / 9,815 说文 |
-| [秦汉简牍字形检索 · 汉简卷](https://han-dh.github.io/jiandu-han/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
+| [秦汉简牍字形检索 · 汉简卷](https://jiandu-han.pages.dev/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
 | [字形表义性 Benchmark](https://github.com/han-dh/shuowen-glyph-benchmark) | 造字 / 释字 / 可学性 / 结构四任务 | 104 概念 / 468 部首 / 100 释字 |
 | [面向简牍残字的候选检索](https://github.com/han-dh/jiandu-glyph-retrieval) | 残字候选初筛 + 三条评估协议 | 汉简 7,416 图 / 99,852 标注 |
 
