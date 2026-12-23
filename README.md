@@ -2,7 +2,7 @@
 
 > **古文字数据工程与评测** —— 把甲骨文、金文、简牍、小篆的字形，连同释文、音韵、训诂，做成可训练、可评测、可交付的语料与评测集。
 
-[GitHub](https://github.com/Ivan666jjj) ｜ [一个字的一生](https://yigezi-life.pages.dev/) ｜ [圆明园数字复原](https://ymy-restoration.pages.dev/) ｜ [一页纸作品集 PDF](profile.pdf) ｜ [个人简介](profile.md)
+[GitHub](https://github.com/Ivan666jjj) ｜ [一个字的一生](https://yigezi-life.pages.dev/) ｜ [圆明园数字复原](https://ymy-restoration.pages.dev/)
 
 ## 三项证据
 
@@ -16,14 +16,14 @@
 
 - **For AI / 模型团队** → [语料与评测](#语料与评测)：字形四维对齐数据、Benchmark、leaderboard
 - **For 研究者** → [面向简牍残字的候选检索](https://github.com/han-dh/jiandu-glyph-retrieval)：评估协议、论文与复现
-- **For 合作 / 媒体** → [profile.md](profile.md) 与 [一页纸作品集 PDF](profile.pdf)：个人简介、技术栈、可合作事项
+- **For 合作 / 媒体** → 请通过 [GitHub](https://github.com/Ivan666jjj) 联系
 
 ## 语料与评测
 
 | 项目 | 说明 | 数据规模 |
 |---|---|---|
 | [一个字的一生](https://yigezi-life.pages.dev/) | 甲骨文 / 小篆 / 繁体 / 简体 + 形音义族 | 10,249 小篆 / 1,425 甲骨 / 9,815 说文 |
-| [秦汉简牍字形检索 · 汉简卷](https://jiandu-han.pages.dev/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
+| [秦汉简牍字形检索 · 汉简卷](https://han-dh.github.io/jiandu-han/) | DeepJiandu 汉简字形检索 | 93,644 件字形 / 2,241 字 / 7,398 简 |
 | [字形表义性 Benchmark](https://github.com/han-dh/shuowen-glyph-benchmark) | 造字 / 释字 / 可学性 / 结构四任务 | 104 概念 / 468 部首 / 100 释字 |
 | [面向简牍残字的候选检索](https://github.com/han-dh/jiandu-glyph-retrieval) | 残字候选初筛 + 三条评估协议 | 汉简 7,416 图 / 99,852 标注 |
 

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://digital-humanities.pages.dev/sitemap.xml
+Sitemap: https://digital-humanities-5mp.pages.dev/sitemap.xml
