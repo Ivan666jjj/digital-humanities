@@ -59,6 +59,9 @@ NAMES = {
     "shijing-guyin-audio": "诗经古音·朗读音频",
     "xiaohuan-playground": "创意游乐场",
     "yigezi": "一个字的一生",
+    "yigezi-life": "一个字的一生",
+    "ymy-restoration": "圆明园数字复原",
+    "open-ai-film": "开放 AI 电影",
     "yuanmingyuan-restoration": "圆明园数字复原",
     "zhuanshu-tools": "篆书工具集",
     "zhuanshu-tools/古文字表情包": "古文字表情包",
@@ -94,7 +97,7 @@ def discover(timeout):
 
     pages, repos = [], []
     for href in re.findall(r'href="([^"]+)"', html):
-        if f"https://{HOST}/" in href and href not in pages:
+        if is_project_url(href) and href not in pages:
             pages.append(href)
     for m in re.findall(rf'https://github\.com/{OWNER}/([A-Za-z0-9_.-]+)', html):
         if m not in repos:
@@ -103,22 +106,51 @@ def discover(timeout):
         if u not in pages:
             pages.append(u)
 
-    slug = lambda u: u.rstrip("/").split("/")[-1] if u.rstrip("/").split("/")[-1] else "digital-humanities"
     for u in pages:
-        s = u.split(f"https://{HOST}/")[-1].split("/")[0]
+        s = repo_for_url(u)
         if s and s not in repos:
             repos.append(s)
     return pages, repos, source
 
 
+PAGES_TO_REPO = {
+    "digital-humanities-5mp": "digital-humanities",
+    "yigezi-life": "yigezi",
+    "ymy-restoration": "yuanmingyuan-restoration",
+}
+OWN_HOSTS = {"ivan666jjj.github.io", "han-dh.github.io"}
+
+
+def is_project_url(url):
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return host in OWN_HOSTS or host.endswith(".pages.dev")
+
+
+def repo_for_url(url):
+    p = urllib.parse.urlparse(url)
+    host = (p.hostname or "").lower()
+    if host.endswith(".pages.dev"):
+        sub = host[: -len(".pages.dev")]
+        return PAGES_TO_REPO.get(sub, sub)
+    parts = [x for x in p.path.strip("/").split("/") if x]
+    return parts[0] if parts else None
+
+
 def site_slug(url):
-    rest = url.split(f"https://{HOST}/", 1)[-1].rstrip("/")
-    parts = [x for x in rest.split("/") if x]
-    if not parts:
-        return "digital-humanities"
-    if len(parts) == 1:
-        return parts[0]
-    return parts[0] + "/" + urllib.parse.unquote(parts[-1]).replace(".html", "")
+    p = urllib.parse.urlparse(url)
+    host = (p.hostname or "").lower()
+    path = urllib.parse.unquote(p.path.strip("/"))
+    if path.endswith(".html"):
+        path = path[:-5]
+    if host.endswith(".pages.dev"):
+        sub = host[: -len(".pages.dev")]
+        if sub == "digital-humanities-5mp":
+            sub = "digital-humanities"
+        return sub + ("/" + path if path else "")
+    if host.endswith(".github.io"):
+        return path or "digital-humanities"
+    parts = [x for x in path.split("/") if x]
+    return parts[0] if parts else "unknown"
 
 
 def check_site(url, timeout):
@@ -146,9 +178,9 @@ def check_site(url, timeout):
         assets = []
         for ref in re.findall(r'(?:src|href)="([^"]+\.(?:js|css|webp|png|jpg|jpeg|svg|woff2?))"', text):
             if ref.startswith(("http://", "https://", "//")):
-                if HOST not in ref:
+                full = "https:" + ref if ref.startswith("//") else ref
+                if not is_project_url(full):
                     continue
-                full = ref
             else:
                 full = urllib.parse.urljoin(url, ref)
             if full not in assets:
